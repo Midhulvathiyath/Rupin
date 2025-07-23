@@ -1,8 +1,8 @@
 
 
 const express = require('express');
-
 const router = express.Router();
+
 const zod = require("zod");
 const { User, Account } = require("../db");
 const jwt = require("jsonwebtoken");
@@ -27,7 +27,7 @@ router.post("/signup", async (req, res) => {
     const { success } = signupBody.safeParse(req.body)
     if (!success) {
         return res.status(411).json({
-            message: " Incorrect inputs"
+            message: " Incorrect inputs mone"
         })
     }
 

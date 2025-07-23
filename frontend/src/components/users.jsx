@@ -21,8 +21,8 @@ export function Users(){
 
     return (
       <div>
-        <div className="font-bold ml-12 text-2xl">Users</div>
-        <div>
+        
+        <div className="flex justify-center mt-10">
           <div className="w-full max-w-sm min-w-[400px] ml-12">
             <div className="relative flex items-center">
               <svg
@@ -55,12 +55,14 @@ export function Users(){
             </div>
           </div>
         </div>
+        <div className=" font-bold ml-12 text-2xl mb-8 mt-6 flex justify-center">Users</div>
         <div>
             {users.map(function(u){
                return <User user={u}/>
             })}
 
         </div>
+        
 
 
         
@@ -72,14 +74,14 @@ export function Users(){
 function User({user}){
     const navigate = useNavigate();
 
-    return <div className="flex flex-row  m-13">
+    return <div className="flex flex-row  m-13 justify-between items-center  ">
  
-        <div className="flex  ">
-            <div className="rounded bg-slate-200 w-10 h-10">{user.firstName[0]}</div>
-            <div>{user.firstName}</div>
+        <div className="flex ml-150 justify-center items-center font-bold capitalize">
+            <div className="rounded-full font-bold flex justify-center items-center bg-slate-200 w-10 h-10 mr-8 ml-8">{user.firstName[0]}</div>
+            <div className="mr-1">{user.firstName}</div>
             <div>{user.lastName}</div>
         </div>
-        <div>
+        <div className="flex justify-center items-center mr-150">
             <Button onClick={()=>{
                 navigate("/send?id=" + user._id + "&name=" + user.firstName);
 
